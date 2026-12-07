@@ -18,6 +18,7 @@ phone frame. It follows the system light/dark setting; Me › Dark mode override
 | `/v3/` | `v3/` | Previous main version: sign-in, no voice navigation |
 | `/v2/` | `v2/` | Figma revisions with the earlier navy canvassing map |
 | `/v1/` | `v1/` | The original design with the earlier canvassing map |
+| `/grid/` | `grid/index.html` | **Home grid:** the home screen's action tiles all on one screen (3-column grid, scrolls up and down, no side-scrolling row), with the Upcoming and Past event banners gathered behind one **Events** tile |
 
 Each version folder has its own copy of the map, so changing the main app never changes an older version.
 All versions share the Worker and the activity log; the `app_open` event carries `v4`, `v3`, `v2` or `v1`.

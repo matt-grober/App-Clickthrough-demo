@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F7FD">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TPACTION">
+<meta name="description" content="TPACTION home: every action tile on one screen, events gathered into one Events tile. Example data.">
+<title>TPACTION — Home grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   HOME GRID
+   The home screen's action tiles used to sit in one row that
+   slid left and right, so most of them were off screen. Here
+   every tile is on screen at once in a 3-column grid (the page
+   scrolls up and down instead), and the Upcoming / Past event
+   banners are gathered behind a single "Events" tile.
+   ============================================================ */
+:root{
+  --blue:#113E8B; --navy:#171D3F; --teal:#2BADCC;
+  --magenta:#AD1267; --red:#BC1435;
+  --bg:#F4F7FD; --ink:#0B0F1E; --ink-2:#56607A;
+  --gap:10px; --pad:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{font-family:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+
+/* ---------- phone frame on desktop, full screen on phones ---------- */
+.app{position:relative;width:100%;max-width:430px;min-height:100%;margin:0 auto;background:var(--bg);
+  padding-top:env(safe-area-inset-top);padding-bottom:calc(24px + env(safe-area-inset-bottom));}
+@media (min-width:600px){
+  body{background:#DCE2EE;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 0;}
+  .app{width:390px;height:844px;min-height:0;border-radius:46px;overflow:hidden;padding:0;
+    box-shadow:0 0 0 10px #10131C,0 30px 80px rgba(10,20,50,.35);}
+  .scroller{height:100%;}
+}
+.scroller{overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.scroller::-webkit-scrollbar{display:none;}
+
+/* ---------- hero banner ---------- */
+.hero{position:relative;height:168px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 80% 10%,rgba(255,255,255,.12),transparent 60%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px),
+    linear-gradient(160deg,#3A4791 0%,#2A3577 45%,#1B2357 100%);}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;
+  background:linear-gradient(to top,rgba(14,20,58,.55),transparent);}
+.brand{position:absolute;left:50%;top:50%;transform:translate(-46%,-50%);display:flex;align-items:center;gap:6px;z-index:1;color:#fff;}
+.brand svg{width:clamp(56px,19vw,78px);height:clamp(56px,19vw,78px);flex:none;}
+.brand-t{font-family:Georgia,"Times New Roman",serif;font-size:clamp(20px,6.8vw,27px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;}
+.edge-tab{position:absolute;left:-1px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:58px;
+  border:1.5px solid rgba(255,255,255,.85);border-left:0;border-radius:0 12px 12px 0;
+  background:rgba(23,29,63,.55);color:#fff;font-size:12px;font-weight:700;letter-spacing:-2px;
+  display:flex;align-items:center;justify-content:center;}
+
+/* ---------- tile grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding:var(--pad) var(--pad) 8px;}
+.tile{position:relative;aspect-ratio:7/10;min-height:132px;border-radius:14px;padding:12px 8px 12px 11px;
+  display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:#fff;overflow:hidden;
+  box-shadow:0 1px 2px rgba(10,20,50,.12);transition:transform .12s ease,filter .12s ease;}
+.tile:active{transform:scale(.96);filter:brightness(1.08);}
+.tile:focus-visible{outline:3px solid #F3B85C;outline-offset:2px;}
+.tile.blue{background:var(--blue);}
+.tile.navy{background:var(--navy);}
+.tile.teal{background:var(--teal);}
+.ic{width:34px;height:34px;border:1.6px solid rgba(255,255,255,.95);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex:none;}
+.ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.lbl{display:block;max-width:100%;font-weight:800;text-transform:uppercase;font-size:var(--lbl,14.5px);line-height:1.12;letter-spacing:.005em;
+  overflow-wrap:normal;word-break:normal;hyphens:none;}
+.tile .badge{position:absolute;top:12px;right:10px;min-width:22px;height:22px;padding:0 7px;border-radius:11px;
+  background:#fff;color:var(--teal);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.foot{padding:10px var(--pad) 0;text-align:center;font-size:11px;color:var(--ink-2);}
+
+/* ---------- events view ---------- */
+.view{display:none;}
+.view.on{display:block;}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;height:56px;padding:0 10px;
+  background:rgba(244,247,253,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid #E3E8F2;}
+.back{display:flex;align-items:center;gap:2px;height:44px;padding:0 8px;border-radius:10px;font-weight:700;font-size:15px;color:var(--blue);}
+.back svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+.topbar h1{position:absolute;left:50%;transform:translateX(-50%);font-size:17px;font-weight:800;}
+.sec{font-size:22px;font-weight:700;text-align:center;margin:18px 0 10px;}
+.events{padding:0 var(--pad) 8px;}
+.ev{position:relative;display:flex;align-items:center;width:100%;min-height:72px;margin-bottom:12px;padding:10px 14px;
+  border-radius:9px;color:#fff;text-align:center;overflow:hidden;transition:transform .12s ease;}
+.ev:active{transform:scale(.98);}
+.ev .dt{flex:none;width:86px;text-align:left;line-height:1;}
+.ev .mo{display:block;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px;padding-left:12px;}
+.ev .dd{font-size:21px;font-weight:700;white-space:nowrap;}
+.ev .dd sup{font-size:10px;vertical-align:9px;margin-left:1px;}
+.ev .dd i{font-style:normal;font-size:9px;vertical-align:3px;margin:0 3px;}
+.ev .loc{display:block;font-size:9.5px;font-weight:500;margin-top:3px;}
+.ev .mid{flex:1;min-width:0;padding:0 6px;}
+.ev .mid b{display:block;font-size:15px;font-weight:800;text-transform:uppercase;line-height:1.08;}
+.ev .mid span{display:block;font-size:12.5px;font-weight:500;}
+.ev .chev{flex:none;width:34px;height:24px;}
+.ev .chev svg{width:34px;height:24px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+.ev.blue{background:var(--blue);}
+.ev.wls{background:var(--magenta);min-height:82px;}
+.ev.wls .mid b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:34px;text-transform:none;letter-spacing:.02em;}
+.ev.chase{background-color:var(--red);
+  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.3px);background-size:7px 7px;min-height:82px;}
+.ev.chase .yr{flex:none;width:64px;text-align:left;font-size:22px;font-weight:800;}
+.ev.chase .mid b{font-size:16px;}
+.ev.chase .mid b em{font-style:italic;font-weight:900;letter-spacing:-.02em;}
+.ev.chase .mid span{font-size:10px;font-weight:800;text-transform:uppercase;}
+.ev.fest{padding:4px;background:linear-gradient(90deg,#DB0F45 0%,#C61FD0 35%,#6A4CF0 65%,#28E9FD 100%);min-height:80px;}
+.ev.fest .in{display:flex;align-items:center;width:100%;min-height:72px;padding:8px 10px;border-radius:6px;background:#17263B;}
+.ev.fest .mid b{font-size:16px;font-style:italic;letter-spacing:.02em;}
+.ev.fest .mid b em{font-family:"Brush Script MT","Snell Roundhand",cursive;font-weight:400;text-transform:none;font-size:22px;color:#FF5A8A;margin-left:2px;}
+.ev.fest .mid span{font-size:9px;font-weight:700;letter-spacing:.3em;}
+.ev .tag{position:absolute;top:6px;right:8px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.2);}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;
+  max-width:340px;width:calc(100% - 48px);padding:12px 16px;border-radius:12px;background:#0E1A33;color:#fff;
+  font-size:13px;font-weight:600;text-align:center;pointer-events:none;transition:.2s ease;z-index:50;}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+@media (prefers-reduced-motion:reduce){.tile,.ev,.toast{transition:none;}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="scroller" id="scroller">
+
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="v-home" aria-label="Home">
+    <header class="hero">
+      <button class="edge-tab" aria-label="Open menu" data-toast="Menu">&laquo;&laquo;</button>
+      <div class="brand" aria-label="Turning Point Action">
+        <!-- placeholder mark until the real logo file is added -->
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M58 20A30 30 0 1 0 40 70" fill="none" stroke="#fff" stroke-width="9"/>
+          <path d="M50 8l20 12-20 12z" fill="#fff"/>
+        </svg>
+        <div class="brand-t">Turning<br>Point Action</div>
+      </div>
+    </header>
+
+    <nav class="grid" id="grid" aria-label="Actions"></nav>
+    <p class="foot">Demo · example data</p>
+  </section>
+
+  <!-- ================= EVENTS ================= -->
+  <section class="view" id="v-events" aria-label="Events">
+    <div class="topbar">
+      <button class="back" id="back" aria-label="Back to home">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Home
+      </button>
+      <h1>Events</h1>
+    </div>
+
+    <div class="events">
+      <h2 class="sec">Upcoming Events</h2>
+      <button class="ev fest" data-toast="AmericaFest 2026 · Dec 17–20">
+        <span class="in">
+          <span class="dt"><span class="mo">Dec</span><span class="dd">17<sup>th</sup><i>▸</i>20<sup>th</sup></span></span>
+          <span class="mid"><b>America<em>Fest</em></b><span>2026</span></span>
+          <span class="chev"><svg viewBox="0 0 34 24"><path d="M3 4l8 8-8 8M13 4l8 8-8 8M23 4l8 8-8 8"/></svg></span>
+        </span>
+      </button>
+
+      <h2 class="sec">Past Events</h2>
+      <button class="ev blue" data-toast="Ballot info · Oct 19 – Nov 3">
+        <span class="dt"><span class="mo">Oct-Nov</span><span class="dd">19<sup>th</sup><i>▸</i>3<sup>rd</sup></span></span>
+        <span class="mid"><b>Click here to get ballot info</b></span>
+        <span class="chev"><svg viewBox="0 0 34 24"><path d="M3 4l8 8-8 8M13 4l8 8-8 8M23 4l8 8-8 8"/></svg></span>
+      </button>
+      <button class="ev wls" data-toast="WLS · Jun 5–7 · San Antonio, TX">
+        <span class="dt"><span class="mo">Jun</span><span class="dd">5<sup>th</sup><i>▸</i>7<sup>th</sup></span><span class="loc">San Antonio, TX</span></span>
+        <span class="mid"><b>WLS</b></span>
+        <span class="chev"><svg viewBox="0 0 34 24"><path d="M3 4l8 8-8 8M13 4l8 8-8 8M23 4l8 8-8 8"/></svg></span>
+      </button>
+      <button class="ev blue" data-toast="Build the Red Wall · Apr 17 · Phoenix">
+        <span class="dt"><span class="mo">Apr</span><span class="dd">17<sup>th</sup></span></span>
+        <span class="mid"><b>Build the Red Wall</b><span>Phoenix, Arizona</span></span>
+        <span class="chev"><svg viewBox="0 0 34 24"><path d="M3 4l8 8-8 8M13 4l8 8-8 8M23 4l8 8-8 8"/></svg></span>
+      </button>
+      <button class="ev chase" data-toast="Super Chase 2025">
+        <span class="yr">2025</span>
+        <span class="mid"><b>Join a <em>Super»Chase</em></b><span>Event &amp; help chase ballots!</span></span>
+        <span class="chev"><svg viewBox="0 0 34 24"><path d="M3 4l8 8-8 8M13 4l8 8-8 8M23 4l8 8-8 8"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // Icons: white line art inside the circle, as on the original tiles.
+  var I={
+    link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    pin:'<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+    phone:'<path d="M5 4h3l1.6 4-2 1.3a11 11 0 0 0 5.1 5.1l1.3-2 4 1.6v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    chat:'<path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-3 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M16 9h4a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1v3l-3-3h-4a1 1 0 0 1-1-1v-1"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    friend:'<circle cx="13" cy="8" r="3.5"/><path d="M7 20a6 6 0 0 1 12 0"/><path d="M5 13v5M2.5 15.5h5"/>',
+    history:'<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/><path d="M12 8v4.5l3 2"/>',
+    calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0.5M8 17h2M12 17h2"/>'
+  };
+  // Same tiles, same order and colors as the sliding row, plus Events last.
+  var TILES=[
+    {t:'Register to vote',i:'link',c:'blue'},
+    {t:'Chase ballots',i:'pin',c:'navy'},
+    {t:'Attend a Super Chase',i:'link',c:'teal'},
+    {t:'Make calls!',i:'phone',c:'blue'},
+    {t:'Send texts!',i:'chat',c:'navy'},
+    {t:'Send post cards!',i:'mail',c:'teal'},
+    {t:'Update your info',i:'link',c:'blue'},
+    {t:'Remind your friends to vote',i:'friend',c:'navy'},
+    {t:'Contact history',i:'history',c:'teal'},
+    {t:'Scorecard',i:'link',c:'blue'},
+    {t:'Shop merch!',i:'link',c:'navy'},
+    {t:'Events',i:'calendar',c:'teal',go:'events',badge:'5'}
+  ];
+  var grid=document.getElementById('grid');
+  grid.innerHTML=TILES.map(function(x,n){
+    return '<button class="tile '+x.c+'" data-n="'+n+'"'+(x.go?' data-go="'+x.go+'"':'')+'>'+
+      '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[x.i]+'</svg></span>'+
+      (x.badge?'<span class="badge" aria-label="'+x.badge+' events">'+x.badge+'</span>':'')+
+      '<span class="lbl">'+x.t+'</span></button>';
+  }).join('');
+
+  // One label size for every tile: the largest at which each tile's longest word fits
+  // on one line (so "SCORECARD" never breaks into "SCORECAR / D" on narrow phones).
+  function fit(){
+    var ls=grid.querySelectorAll('.lbl'),f=14.5;
+    function over(){return [].some.call(ls,function(l){return l.scrollWidth>l.clientWidth+0.5;});}
+    function set(){grid.style.setProperty('--lbl',f+'px');}
+    set();while(over()&&f>10){f-=0.5;set();}
+  }
+  fit();window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+  var toastEl=document.getElementById('toast'),tt;
+  function toast(s){toastEl.textContent=s;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on');},1800);}
+
+  var scroller=document.getElementById('scroller');
+  function show(){
+    var ev=location.hash==='#events';
+    document.getElementById('v-home').classList.toggle('on',!ev);
+    document.getElementById('v-events').classList.toggle('on',ev);
+    (scroller.scrollHeight>scroller.clientHeight?scroller:document.scrollingElement).scrollTop=0;
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);show();
+
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.tile');if(!b)return;
+    var x=TILES[+b.dataset.n];
+    if(x.go){location.hash=x.go;return;}
+    toast(x.t.replace(/!$/,'')+' — opens in the app');
+  });
+  document.getElementById('back').addEventListener('click',function(){
+    if(history.length>1&&location.hash==='#events')history.back();else location.hash='';
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-toast]');if(b)toast(b.dataset.toast);
+  });
+})();
+</script>
+</body>
+</html>

@@ -7,6 +7,20 @@ Live: https://app-clickthrough-demo.falling-dawn-6bfc.workers.dev/ (earlier vers
 Every change below is a commit on `main`; the hash identifies its exact code change
 (`https://github.com/matt-grober/App-Clickthrough-demo/commit/<hash>`).
 
+## Home grid: every tile on one screen (Dec 7, 2026)
+
+New page at `/grid/` (`grid/index.html`), a restructured version of the home screen.
+
+- The action tiles no longer sit in a row that slides left and right. All 11 (Register to Vote, Chase Ballots,
+  Attend a Super Chase, Make Calls!, Send Texts!, Send Post Cards!, Update Your Info, Remind Your Friends to Vote,
+  Contact History, Scorecard, Shop Merch!) are on screen at once in a 3-column grid, in the same order and colors;
+  the page scrolls up and down if it needs to.
+- The Upcoming and Past event banners are gathered into one **Events** tile, styled like the others (12th tile,
+  with a count). Tapping it opens an Events screen with Upcoming Events (AmericaFest, Dec 17–20) and Past Events
+  (ballot info, WLS, Build the Red Wall, Super Chase); Back, or the phone's back gesture, returns home.
+- Tile labels share one size, shrunk only as far as needed so no word breaks (e.g. "SCORECARD") on small phones.
+- The other tiles and event banners show a short "opens in the app" note for now. The logo is a placeholder mark.
+
 ## Fix: faded top on iPhone (Nov 16, 2026)
 
 - On phones the app is now pinned to the screen (`position: fixed`) with a solid status-bar strip. iOS Safari fades
