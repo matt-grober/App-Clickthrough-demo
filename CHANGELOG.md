@@ -18,7 +18,8 @@ the tabs across the top.
   icon above each label; the selected one is filled. Filter chips are larger too.
 - **Header:** Search and Alerts have text labels; detail screens have a labeled "Back" button; the notifications
   screen is titled "Alerts".
-- **Voice button:** a labeled "Ask Grok" pill instead of an unlabeled circle.
+- **Voice button:** a labeled "Ask me anything" pill (lifted just above the Chase button) instead of an unlabeled
+  circle; the voice panel it opens uses the same title.
 - **First-time guide:** after sign-in, an overlay lights up the real tabs and tray and explains each; Me › "Show me how
   to get around" replays it. Logged as `tour_shown` / `tour_done`.
 - **Larger text** across Home, People, Chase, Events, Me and Alerts.

@@ -1131,15 +1131,15 @@ body,button,input,textarea,select{font-family:"Montserrat",-apple-system,BlinkMa
 .chasebtn svg{width:32px;height:32px;}
 .chasebtn.on{background:var(--aqua);color:var(--dkblue);box-shadow:0 8px 20px rgba(3,18,156,.28);}
 
-/* ---------- Ask Grok button ---------- */
+/* ---------- Ask me anything button ---------- */
 .micfab{width:auto;height:54px;padding:0 20px 0 15px;border-radius:27px;display:flex;align-items:center;gap:8px;
-  right:14px;bottom:calc(var(--tray) + 22px);font:800 16px/1 "Montserrat",sans-serif;}
+  right:14px;bottom:calc(var(--tray) + 50px);font:800 16px/1 "Montserrat",sans-serif;}
 .micfab svg{width:26px;height:26px;}
 .micfab::before{border-radius:33px;}
 .toast{bottom:calc(var(--tray) + 26px);font-size:15px;padding:14px 20px;}
 .voice.mini,.phone.voice-mini .voice.mini{bottom:calc(var(--tray) + 22px);}
 @media (max-width:520px){
-  .micfab{bottom:calc(var(--tray) + env(safe-area-inset-bottom,0px) + 22px);}
+  .micfab{bottom:calc(var(--tray) + env(safe-area-inset-bottom,0px) + 50px);}
   .toast{bottom:calc(var(--tray) + env(safe-area-inset-bottom,0px) + 26px);}
   .voice.mini,.phone.voice-mini .voice.mini{bottom:calc(var(--tray) + env(safe-area-inset-bottom,0px) + 22px);}
   .phone.doors-on .voice.mini{bottom:auto;}
@@ -2464,12 +2464,12 @@ body,button,input,textarea,select{font-family:"Montserrat",-apple-system,BlinkMa
   <!-- ==================== VOICE ==================== -->
   <button class="micfab" id="micFab" aria-label="Talk to Grok">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v4M8 22h8"/></svg>
-  <span>Ask Grok</span></button>
+  <span>Ask me anything</span></button>
 
   <div class="voice" id="voice" role="dialog" aria-modal="true" aria-labelledby="vTitle" aria-hidden="true">
     <div class="v-top">
       <button class="v-x" id="vClose" aria-label="Close voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="v-title" id="vTitle">Ask Grok</div>
+      <div class="v-title" id="vTitle">Ask me anything</div>
       <span class="v-pill" id="vPill">Ready</span>
     </div>
     <div class="v-stage">
