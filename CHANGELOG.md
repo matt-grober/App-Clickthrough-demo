@@ -7,6 +7,24 @@ Live: https://app-clickthrough-demo.falling-dawn-6bfc.workers.dev/ (earlier vers
 Every change below is a commit on `main`; the hash identifies its exact code change
 (`https://github.com/matt-grober/App-Clickthrough-demo/commit/<hash>`).
 
+## V5 preview: easier navigation (Dec 30, 2026)
+
+Preview at `/v5/` (the main app at `/` is unchanged). Built from testers having trouble finding the bottom tray and
+the tabs across the top.
+
+- **Bottom tray:** taller, with a shadow; larger icons and labels; dark text on inactive tabs instead of light gray;
+  the current section is a solid dark-blue button (white text). The Chase button is larger and says "Chase".
+- **Top tabs** (For you / Feeds / Team, Match / Connect, Doors / Calls / Texts / Mail): large outlined buttons with an
+  icon above each label; the selected one is filled. Filter chips are larger too.
+- **Header:** Search and Alerts have text labels; detail screens have a labeled "Back" button; the notifications
+  screen is titled "Alerts".
+- **Voice button:** a labeled "Ask Grok" pill instead of an unlabeled circle.
+- **First-time guide:** after sign-in, an overlay lights up the real tabs and tray and explains each; Me › "Show me how
+  to get around" replays it. Logged as `tour_shown` / `tour_done`.
+- **Larger text** across Home, People, Chase, Events, Me and Alerts.
+- Departs from the Figma revisions on purpose: the active tab is no longer aqua `#9AFCFD` (too faint on white).
+  The canvassing map is unchanged.
+
 ## Fix: faded top on iPhone (Nov 16, 2026)
 
 - On phones the app is now pinned to the screen (`position: fixed`) with a solid status-bar strip. iOS Safari fades

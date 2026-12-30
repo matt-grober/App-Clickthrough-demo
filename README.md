@@ -15,6 +15,7 @@ phone frame. It follows the system light/dark setting; Me › Dark mode override
 | Address | Files | What it is |
 |---|---|---|
 | `/` | `index.html`, `doors.html` | **Main app (V4):** sign-in on every launch, Figma revisions (Montserrat, Superfeed brand colors), Canvassing V3 map, voice assistant with app navigation |
+| `/v5/` | `v5/` | **Preview:** easier navigation (labeled tray and tabs, larger text, "Ask Grok" pill, first-time guide); not the main app |
 | `/v3/` | `v3/` | Previous main version: sign-in, no voice navigation |
 | `/v2/` | `v2/` | Figma revisions with the earlier navy canvassing map |
 | `/v1/` | `v1/` | The original design with the earlier canvassing map |
